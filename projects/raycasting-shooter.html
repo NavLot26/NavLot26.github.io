@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080d0a">
+    <title>Raycasting Shooter | Nadav’s Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=VT323&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="../style.css">
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="site-title" href="../index.html" aria-label="Portfolio home">
+          <span class="site-title-accent">$ Nadav’s Portfolio:</span>
+          Programming and <span class="site-title-ending">Robotics<span class="terminal-cursor" aria-hidden="true"></span></span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a class="nav-link" href="../index.html">HOME</a>
+          <a class="nav-link" href="volumetric-display.html">VOLUMETRIC DISPLAY</a>
+          <a class="nav-link" href="ball-balancing-platform.html">BALL BALANCING PLATFORM</a>
+          <a class="nav-link" href="rolleron.html">ROLLERON</a>
+          <a class="nav-link" href="3d-rendering-engine.html">3D RENDERING ENGINE</a>
+          <a class="nav-link" href="magnetic-levitator.html">MAGNETIC LEVITATOR</a>
+          <a class="nav-link" href="raycasting-shooter.html" aria-current="page">RAYCASTING SHOOTER</a>
+        </nav>
+      </header>
+      <main class="project-main">
+        <article class="project-content">
+<h1>Raycasting Shooter</h1>
+<p>In 8th grade, I wrote a raycasted shooter game in python and pygame. It uses a raycasting algoirthm to display maze like levels with monsters that chase and attack you. There is a basic level system with different maps and guns as you progress through levels.</p>
+<p>I created this game in a span of about 2 months durring the school year, and slowly built it up from an inital raycasting prototype I developed using a tutorial all the way into a pretty comprehensive game with levels that have different maps and guns.</p>
+<h2>Progression</h2>
+<p>Initially I spent about a week learning the concept of raycasting and created a simple raycaster shown below. Because I did not know very much trigonometry at the time, I actually developed my own unique algorithm that uses the point-slope formula :)</p>
+<figure class="project-media"><video autoplay loop muted playsinline preload="metadata"><source src="../contents/raycasting-shooter/v1.mp4" type="video/mp4">Your browser does not support embedded video.</video><figcaption>Version 1</figcaption></figure>
+<p>Next I added textures, skycasting, and sprite functionality. I decided to figure all these algorithms out without a tutorial, and they ended up working quite well!</p>
+<figure class="project-media"><video autoplay loop muted playsinline preload="metadata"><source src="../contents/raycasting-shooter/v2.mp4" type="video/mp4">Your browser does not support embedded video.</video><figcaption>Version 2</figcaption></figure>
+<p>Next, I took this prototype and turned it into a basic game, with guns, raycasting for bullet holes, and maps with different textured walls.</p>
+<figure class="project-media"><video autoplay loop muted playsinline preload="metadata"><source src="../contents/raycasting-shooter/v3.mp4" type="video/mp4">Your browser does not support embedded video.</video><figcaption>Version 3</figcaption></figure>
+<p>Lastly, I finished up the game by adding monsters with my own custom following algorithm</p>
+<figure class="project-media"><video autoplay loop muted playsinline preload="metadata"><source src="../contents/raycasting-shooter/v4.mp4" type="video/mp4">Your browser does not support embedded video.</video><figcaption>Version 4</figcaption></figure>
+<p>This game was a great experience for me in the beginning of my creator journey, because it was the first time I ever had to figure out how to structure a large codebase, and I think it worked quite out well!</p>
+<h2>Source code</h2>
+<p><a href="https://github.com/NavLot26/raycast_fps">Here is the github repository for this project</a></p>
+        </article>
+      </main>
+    </div>
+  </body>
+</html>

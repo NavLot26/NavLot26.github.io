@@ -1,0 +1,28 @@
+{
+  "projects": [
+    {
+      "slug": "volumetric-display",
+      "title": "Volumetric Display"
+    },
+    {
+      "slug": "ball-balancing-platform",
+      "title": "Ball Balancing Platform"
+    },
+    {
+      "slug": "rolleron",
+      "title": "Rolleron"
+    },
+    {
+      "slug": "3d-rendering-engine",
+      "title": "3D Rendering Engine"
+    },
+    {
+      "slug": "magnetic-levitator",
+      "title": "Magnetic Levitator"
+    },
+    {
+      "slug": "raycasting-shooter",
+      "title": "Raycasting Shooter"
+    }
+  ]
+}

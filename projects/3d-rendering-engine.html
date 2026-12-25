@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080d0a">
+    <title>3D Rendering Engine | Nadav’s Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=VT323&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="../style.css">
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="site-title" href="../index.html" aria-label="Portfolio home">
+          <span class="site-title-accent">$ Nadav’s Portfolio:</span>
+          Programming and <span class="site-title-ending">Robotics<span class="terminal-cursor" aria-hidden="true"></span></span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a class="nav-link" href="../index.html">HOME</a>
+          <a class="nav-link" href="volumetric-display.html">VOLUMETRIC DISPLAY</a>
+          <a class="nav-link" href="ball-balancing-platform.html">BALL BALANCING PLATFORM</a>
+          <a class="nav-link" href="rolleron.html">ROLLERON</a>
+          <a class="nav-link" href="3d-rendering-engine.html" aria-current="page">3D RENDERING ENGINE</a>
+          <a class="nav-link" href="magnetic-levitator.html">MAGNETIC LEVITATOR</a>
+          <a class="nav-link" href="raycasting-shooter.html">RAYCASTING SHOOTER</a>
+        </nav>
+      </header>
+      <main class="project-main">
+        <article class="project-content">
+<h1>3D Rendering Engine</h1>
+<p>In the summer before 9th grade, I wrote a custom real time software 3D rendering engine. I used Javidx9&#x27;s tutorial for the basic rendering pipeline, but the code differs substantially since I had to write my own custom algorithms for efficient rendering in python. After months of iteration, the final product had the ability to render graphics from OBJ models as well as textures on those models using point based and directional lighting.</p>
+<p>Initally, I wrote an engine that simply renders a spinning cube. (While it may seem basic, there is a lot of math going on under the hood here that I spent hours deriving and understanding)</p>
+<figure class="project-media"><video autoplay loop muted playsinline preload="metadata"><source src="../contents/3d-rendering-engine/v1.mp4" type="video/mp4">Your browser does not support embedded video.</video><figcaption>Version 1</figcaption></figure>
+<p>Next, I added OBJ reading functiality, allowing me to replace the cube with any 3D model I found online. Here is a spitfire I found from opengameart.org</p>
+<figure class="project-media"><video autoplay loop muted playsinline preload="metadata"><source src="../contents/3d-rendering-engine/v2.mp4" type="video/mp4">Your browser does not support embedded video.</video><figcaption>Version 2</figcaption></figure>
+<p>Next I added clipping, in which I cut triangles that leave the viewport. While this might not seem like a big difference, it is key to efficient and correct rendering. Here you can see the clipping with the artificial margins on the sides of the window.</p>
+<figure class="project-media"><video autoplay loop muted playsinline preload="metadata"><source src="../contents/3d-rendering-engine/v3.mp4" type="video/mp4">Your browser does not support embedded video.</video><figcaption>Version 3</figcaption></figure>
+<p>Lastly, the biggest jump was to add texture rendering, which has very complicated math and data embeding. Unfortunalty, python was too slow to reasonably render textures, so I can only provide a photo and not a moving video</p>
+<figure class="project-media"><img src="../contents/3d-rendering-engine/v4.png" alt="Version 4" loading="lazy"><figcaption>Version 4</figcaption></figure>
+<p>Throughout the whole process, a key pillar of my development was to ensure I understood not only the code, but the underlying math and linear algebra. I ended up writing a cumulative explanation paper linked <a href="https://drive.google.com/file/d/1cRFuNEq9D6Zp0XJ0sFWZR_jL2lo5hpkP/view?usp=sharing">here</a> which explains and derives the underlying math.</p>
+<h2>Source code</h2>
+<p><a href="https://github.com/NavLot26/software_3d_renderer">Here is the github repository for this project</a></p>
+        </article>
+      </main>
+    </div>
+  </body>
+</html>

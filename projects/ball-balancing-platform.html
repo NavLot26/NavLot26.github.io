@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080d0a">
+    <title>Ball Balancing Platform | Nadav’s Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=VT323&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="../style.css">
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="site-title" href="../index.html" aria-label="Portfolio home">
+          <span class="site-title-accent">$ Nadav’s Portfolio:</span>
+          Programming and <span class="site-title-ending">Robotics<span class="terminal-cursor" aria-hidden="true"></span></span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a class="nav-link" href="../index.html">HOME</a>
+          <a class="nav-link" href="volumetric-display.html">VOLUMETRIC DISPLAY</a>
+          <a class="nav-link" href="ball-balancing-platform.html" aria-current="page">BALL BALANCING PLATFORM</a>
+          <a class="nav-link" href="rolleron.html">ROLLERON</a>
+          <a class="nav-link" href="3d-rendering-engine.html">3D RENDERING ENGINE</a>
+          <a class="nav-link" href="magnetic-levitator.html">MAGNETIC LEVITATOR</a>
+          <a class="nav-link" href="raycasting-shooter.html">RAYCASTING SHOOTER</a>
+        </nav>
+      </header>
+      <main class="project-main">
+        <article class="project-content">
+<h1>Ball Balancing Platform</h1>
+<p>I was inspired by Aaed Musa&#x27;s ball balancing platform, and wanted to build my own last summer. I set a goal to finish the entire project in just three weeks, so I had to focus! I chose a design which uses a esp32 camera mounted in the bottom level for the control algorithm, and then servos mounted in an upper level for the power. After about 4 hours of CAD, I got this design which I think is pretty neat and asthetic!</p>
+<figure class="project-media"><video autoplay loop muted playsinline preload="metadata"><source src="../contents/ball-balancing-platform/cad.mp4" type="video/mp4">Your browser does not support embedded video.</video><figcaption>CAD</figcaption></figure>
+<p>When I got home from vacation, I printed all of the parts and put it together. There was quite a bit of wiring but it worked out.</p>
+<figure class="project-media"><img src="../contents/ball-balancing-platform/wiring.png" alt="Wiring" loading="lazy"><figcaption>Wiring</figcaption></figure>
+<p>Next I spent hours deriving the matricies and math that is needed here. I ended up going with a pipeline where I use a derived rotation matrix to find the final positions of each carrying arm, and then I convert to 2D kinimatics and do angle math to find the angle the servo needs to be at in order to acheive that goal position.</p>
+<p>I spent an entire week trying to deal with a bug where the camera wasnt correctly detecting the position of the red ball. I finally realized only after hours of debuging that there was a byte order difference in the RGB in the camera buffer and what my algorithm was expecting. At last, I got something that began to work and started tunning the PID algorithm. In the beginning, my tunning was not all set up, and I had to use a flashlight :)</p>
+<figure class="project-media"><video autoplay loop muted playsinline preload="metadata"><source src="../contents/ball-balancing-platform/first.mp4" type="video/mp4">Your browser does not support embedded video.</video><figcaption>At first</figcaption></figure>
+<p>This was the only robot I have ever built where the first version of almost all the parts worked perfectly on the first try, and I didnt have to reprint almost any major parts. Once I had the normal mode tuned, I decided to take advantage of the button pannel I added in CAD. I added other modes, like crazy balancing, triangle drawing, and even a jump mode!</p>
+<figure class="project-media"><video autoplay loop muted playsinline preload="metadata"><source src="../contents/ball-balancing-platform/final.mp4" type="video/mp4">Your browser does not support embedded video.</video><figcaption>Final</figcaption></figure>
+<p>In the end this project was super fun to make and program, and it was so satisfying when the robot could finally balance the ball!</p>
+        </article>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080d0a">
+    <title>Magnetic Levitator | Nadav’s Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=VT323&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="../style.css">
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="site-title" href="../index.html" aria-label="Portfolio home">
+          <span class="site-title-accent">$ Nadav’s Portfolio:</span>
+          Programming and <span class="site-title-ending">Robotics<span class="terminal-cursor" aria-hidden="true"></span></span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a class="nav-link" href="../index.html">HOME</a>
+          <a class="nav-link" href="volumetric-display.html">VOLUMETRIC DISPLAY</a>
+          <a class="nav-link" href="ball-balancing-platform.html">BALL BALANCING PLATFORM</a>
+          <a class="nav-link" href="rolleron.html">ROLLERON</a>
+          <a class="nav-link" href="3d-rendering-engine.html">3D RENDERING ENGINE</a>
+          <a class="nav-link" href="magnetic-levitator.html" aria-current="page">MAGNETIC LEVITATOR</a>
+          <a class="nav-link" href="raycasting-shooter.html">RAYCASTING SHOOTER</a>
+        </nav>
+      </header>
+      <main class="project-main">
+        <article class="project-content">
+<h1>Magnetic Levitator</h1>
+<p>Durring thanks giving of Junior Year, I was looking for a minor project I could get done in a few weeks and was inspired by a levitating stand my phsics teacher had, so I decded to build one myself. The disign was quite, simple, only requiring a few parts, so I CADed the entire thing within two school days.</p>
+<figure class="project-media"><video autoplay loop muted playsinline preload="metadata"><source src="../contents/magnetic-levitator/cad.mp4" type="video/mp4">Your browser does not support embedded video.</video><figcaption>CAD</figcaption></figure>
+<p>Despite being much simpler than my Volumetric Display project, this actually had a more complex electrical diagram because I was dealing with a coil and had to have many minor electical components placed around the main circuit to protect the controller and other components from voltage spikes. I spent a few hours researching and coming up with a minimal, yet flexible wiring diagram.</p>
+<h1>[WIRING DIAGRAM]</h1>
+<p>Over thanksgiving vacation, I spent about 6 hours across two days wiring the whole thing together, since I opted to not use pins on almost any of the components, there was quite a bit of soldering!</p>
+<figure class="project-media"><img src="../contents/magnetic-levitator/wiring.png" alt="Wiring" loading="lazy"><figcaption>Wiring</figcaption></figure>
+<p>Next came the hard part. going into the project I didn&#x27;t realize how challenging it would be to tune the PID algorithm meant to keep the object levitating, and I spent 4 days of programming repeatedly fialing to keep it in the air. But, through these struggles I began seeing imrovement, and finally after dozens of hours, I got the object to levitate for the first time.</p>
+<figure class="project-media"><video autoplay loop muted playsinline preload="metadata"><source src="../contents/magnetic-levitator/first.mp4" type="video/mp4">Your browser does not support embedded video.</video><figcaption>First Levitation</figcaption></figure>
+<p>Getting this to work involved fitting a curve in desmos to calculate the hall sensor&#x27;s bias when the coil is powered, using a past lookup table for longer derivative measurements, and accounting for the lag of the coil as the magnetic field exponentialy aproaches its commanded power.</p>
+<figure class="project-media"><img src="../contents/magnetic-levitator/code.png" alt="Code" loading="lazy"><figcaption>Code</figcaption></figure>
+<p>Once I tuned the algorithm to the best I could get it, I spent an hour cadding some other cool objects to levitate, like a sphere, a rocketship, and a spinner (which can spin for 20 minutes because of the near frictionless levitation)</p>
+<figure class="project-media"><video autoplay loop muted playsinline preload="metadata"><source src="../contents/magnetic-levitator/objects.mp4" type="video/mp4">Your browser does not support embedded video.</video><figcaption>All Objects</figcaption></figure>
+<p>Overall this project was a fun little thing to spend a few weeks on durring a lull in my agressive Junior year schedule, before I spent winter break planning a much larger and more intense project to come!</p>
+        </article>
+      </main>
+    </div>
+  </body>
+</html>
