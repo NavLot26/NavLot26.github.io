@@ -5,7 +5,7 @@ Durring thanks giving of Junior Year, I was looking for a minor project I could 
 
 Despite being much simpler than my Volumetric Display project, this actually had a more complex electrical diagram because I was dealing with a coil and had to have many minor electical components placed around the main circuit to protect the controller and other components from voltage spikes. I spent a few hours researching and coming up with a minimal, yet flexible wiring diagram. 
 
-# [WIRING DIAGRAM]
+![Wiring Diagram](diagram.png)
 
 
 Over thanksgiving vacation, I spent about 6 hours across two days wiring the whole thing together, since I opted to not use pins on almost any of the components, there was quite a bit of soldering! 

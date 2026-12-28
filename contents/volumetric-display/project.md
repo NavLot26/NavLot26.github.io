@@ -9,8 +9,7 @@ I got started as I always do with mechanical design, and spent a few hours comin
 
 As you might notice, there is quite a bit of vibration, because in order for this to work, the mount hardware needs to be off center. This would end up being the main problem that required 3 chasis iterations, 6 upper encasement iterations, and so much time trying to balance it. My plan was to balance this by embeding U.S. Quarters as counterbalances to the off center display, but it took me many tries to get this idea into reality. Here are some images of how those iterations developed: 
 
-# [ITERATIONS] 
-# [ITERATIONS]
+![Iterations](iterations.png)
 ![CAD Explosed](cad.mp4)
 ![CAD without Base](cad.png)
 
@@ -20,22 +19,20 @@ During this same time, I was managing the electronics. Since there are 20 wires 
 ![ESP32 Wiring](wiring2.png)
 ![Lone Display](lone.mp4)
 
-Finally after ironing out all these wiring and mechanical difficulties, I ended up with a holographic sphere! The sphere required almost no code because all of the rotational slices are the exact same. So with the mechanical and electrical done, it was time to move onto programming. With my extensive background in programming, I knew this was a part I could excell at. I developed a platform with two main parts: The display driver and its related parts run on Core 0 and actually run the screen itself, the challenge here was making them highly optomized to do 750 rpm and 100 updates per rotation, meaning 1250 updates per second! Core 1 ran a full library to run voxel based animations. I created my own linear algebra library, and then used it to create a library for translating and rotating Solid objects as well as particles through a Particle Manager. While the animations handler writes to the world, the display driver reads from it and updates the display at incredible speeds, meaning some double buffer support was neccesary to prevent interaction issues.
+Finally after ironing out all these wiring and mechanical difficulties, I ended up with a holographic sphere! The sphere required almost no code because all of the rotational slices are the exact same. So with the mechanical and electrical done, it was time to move onto programming. With my extensive background in programming, I knew this was a part I could excell at. I developed a platform with two main parts: The display driver and its related parts run on Core 0 and actually run the screen itself, the challenge here was making them highly optomized to do 750 rpm and 100 updates per rotation, meaning 1250 updates per second! Core 1 runs a full library to run voxel based animations, I explored other representation teqniques buch chose voxels because of their unique ability to fully represent the 3D insides and outsides of any object. I created my own linear algebra library, and then used it to create a library for translating and rotating Solid objects as well as particles through a Particle Manager. While the animations handler writes to the world, the display driver reads from it and updates the display at incredible speeds, meaning some double buffer support was neccesary to prevent interaction issues. 
 
 
 ![Code Structure](code.jpg)
 
 This was one of my only codebases in a few months that had effectivly zero AI code, and this was not by choice: I tried using AI on some of the parts, but it seemd to have a lot of trouble understanding how the hardware interacted and what the microcontroller limitations were. After three weeks of programming, I finally had a volumetric display, and got to spend a few fun days using my flexible libraries to create cool animations, which are shown bellow
 
-
-# [ANIMATION 1]
-# [ANIMATION 2]
-# [ANIMATION 3]
-# [ANIMATION 4]
-# [ANIMATION 5]
-# [ANIMATION 6]
-
-
+(Note: The flickering in these videos does not show up when watching in person and is a result of the camera not fully capturing the persistance of vision effect)
+![Dinosaur](dino.mp4)
+![Rocket](rocket.mp4)
+![Planet](planet.mp4)
+![Hello](hello.mp4)
+![Cube](cube.mp4)
+![Plane](plane.mp4)
 
 It was so amazing when I finaly was able to put my work up on my shelf and let it run, seeing my orignal idea from almost 3 months earlier in reality. 
 

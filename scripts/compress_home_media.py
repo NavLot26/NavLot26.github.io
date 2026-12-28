@@ -18,10 +18,44 @@ def replace_with_temp_file(source, temporary):
     os.replace(temporary, source)
 
 
+def video_dimensions(source):
+    try:
+        result = subprocess.run(
+            [
+                "ffprobe",
+                "-v",
+                "error",
+                "-select_streams",
+                "v:0",
+                "-show_entries",
+                "stream=width,height",
+                "-of",
+                "csv=s=x:p=0",
+                str(source),
+            ],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+    except subprocess.CalledProcessError as error:
+        details = (error.stderr or "").strip()
+        message = details[-2000:] or "ffprobe failed without diagnostic output"
+        raise RuntimeError(message) from error
+
+    try:
+        width, height = map(int, result.stdout.strip().splitlines()[0].split("x"))
+    except (IndexError, ValueError) as error:
+        raise RuntimeError("ffprobe did not return video dimensions") from error
+    return width, height
+
+
 def compress_image(source):
     temporary = None
     try:
         with Image.open(source) as image:
+            if image.width <= MAX_DIMENSION and image.height <= MAX_DIMENSION:
+                return False
+
             image.thumbnail(
                 (MAX_DIMENSION, MAX_DIMENSION),
                 Image.Resampling.LANCZOS,
@@ -53,6 +87,10 @@ def compress_image(source):
 
 
 def compress_video(source):
+    width, height = video_dimensions(source)
+    if width <= MAX_DIMENSION and height <= MAX_DIMENSION:
+        return False
+
     temporary = None
     try:
         with tempfile.NamedTemporaryFile(
@@ -139,23 +177,30 @@ def main():
         print(f"No PNG or MP4 files found in {directory}")
         return 0
 
-    processed = 0
+    compressed = 0
+    skipped = 0
     failed = 0
     for source in media_files:
         original_size = source.stat().st_size
         try:
             if source.suffix.lower() == ".png":
-                compress_image(source)
+                was_compressed = compress_image(source)
             else:
-                compress_video(source)
+                was_compressed = compress_video(source)
+            if not was_compressed:
+                print(f"Skipped: {source.name} (within {MAX_DIMENSION} px limit)")
+                skipped += 1
+                continue
             new_size = source.stat().st_size
             print(f"Compressed: {source.name} ({original_size} -> {new_size} bytes)")
-            processed += 1
+            compressed += 1
         except (OSError, RuntimeError, Image.DecompressionBombError) as error:
             print(f"FAILED: {source.name}: {error}")
             failed += 1
 
-    print(f"\nFinished: {processed} compressed, {failed} failed.")
+    print(
+        f"\nFinished: {compressed} compressed, {skipped} skipped, {failed} failed."
+    )
     return 1 if failed else 0
 
 
